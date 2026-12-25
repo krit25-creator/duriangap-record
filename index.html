@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DurianGAP Record — แอปสมุดบันทึกประจำฟาร์มทุเรียนมาตรฐาน GAP</title>
+  <meta
+    name="description"
+    content="DurianGAP Record แอปสมุดบันทึกสวนทุเรียนมาตรฐาน GAP สำหรับเกษตรกร เจ้าของสวน และผู้ดูแลแปลง บันทึกรดน้ำ ใส่ปุ๋ย พ่นยา เฝ้าระวังโรคแมลง คลังสินค้า พยากรณ์อากาศ ใช้ออฟไลน์ได้ และส่งออกข้อมูลในมือถือเครื่องเดียว ดาวน์โหลดฟรี 100% ทั้ง Android (Google Play) และ iOS (App Store)"
+  />
+  <meta name="keywords" content="DurianGAP Record, แอปสวนทุเรียน, สมุดบันทึกฟาร์มทุเรียน, มาตรฐาน GAP ทุเรียน, แอปเกษตรกรทุเรียน, บันทึกการปลูกทุเรียน" />
+  <meta name="author" content="Kamon Kamkaew" />
+  <meta name="theme-color" content="#16522E" />
+
+  <!-- Open Graph / Facebook Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:site_name" content="DurianGAP Record" />
+  <meta property="og:title" content="DurianGAP Record — สมุดบันทึกประจำฟาร์มทุเรียนมาตรฐาน GAP" />
+  <meta
+    property="og:description"
+    content="เปลี่ยนการจดกระดาษเป็นสมุดบันทึกสวนทุเรียนดิจิทัล ครบทั้งรดน้ำ ใส่ปุ๋ย พ่นยา เฝ้าระวังโรคแมลง คลังสินค้า พยากรณ์อากาศ และส่งออกข้อมูล GAP ดาวน์โหลดฟรี 100% ทั้ง Android และ iOS"
+  />
+  <meta
+    property="og:image"
+    content="https://play-lh.googleusercontent.com/HvJxyoYlsTBJt15UYKyyQM-u1TiR6HeDSlQnXgYy9Yv6ywSA1STfbbc19M_yoM76RKm07t7CuuRqbPw8k3aV=w832-h470-rw"
+  />
+  <meta property="og:url" content="https://krit25-creator.github.io/duriangap-record/" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DurianGAP Record — สมุดบันทึกสวนทุเรียนมาตรฐาน GAP" />
+  <meta
+    name="twitter:description"
+    content="จัดการข้อมูลสวนทุเรียนอย่างเป็นระบบ รองรับมาตรฐาน GAP ดาวน์โหลดฟรี 100% ทั้ง Android (Google Play) และ iOS (App Store)"
+  />
+  <meta
+    name="twitter:image"
+    content="https://play-lh.googleusercontent.com/HvJxyoYlsTBJt15UYKyyQM-u1TiR6HeDSlQnXgYy9Yv6ywSA1STfbbc19M_yoM76RKm07t7CuuRqbPw8k3aV=w832-h470-rw"
+  />
+
+  <!-- App Icon -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=s128-rw"
+  />
+
+  <!-- Thai Google Fonts: Prompt (Display) + Noto Sans Thai (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data for Google & Search Engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DurianGAP Record",
+      "operatingSystem": "ANDROID, iOS",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "THB"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kamon Kamkaew"
+      },
+      "downloadUrl": [
+        "https://play.google.com/store/apps/details?id=com.duriangaprecord.lite&hl=th",
+        "https://apps.apple.com/th/app/duriangap-record/id6797386703"
+      ],
+      "description": "สมุดบันทึกประจำฟาร์มทุเรียน GAP สำหรับจัดเก็บและบริหารข้อมูลกิจกรรมภายในสวนทุเรียนอย่างเป็นระบบ"
+    }
+  </script>
+</head>
+<body>
+  <!-- ================= NAVIGATION ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="DurianGAP Record หน้าหลัก">
+        <img
+          src="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=w240-h480-rw"
+          alt="ไอคอนแอป DurianGAP Record"
+          class="brand-icon"
+          width="44"
+          height="44"
+        />
+        <div class="brand-text">
+          <span class="brand-name">DurianGAP Record</span>
+          <span class="brand-sub">สมุดบันทึกสวนทุเรียน GAP</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#purpose" class="nav-link">จุดประสงค์</a>
+        <a href="#audience" class="nav-link">กลุ่มผู้ใช้งาน</a>
+        <a href="#features" class="nav-link">ฟีเจอร์เด่น</a>
+        <a href="#benefits" class="nav-link">ประโยชน์ที่ได้รับ</a>
+        <a href="#faq" class="nav-link">คำถามที่พบบ่อย</a>
+        <a
+          href="#download"
+          class="btn btn-primary btn-sm nav-cta"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>
+          </svg>
+          ดาวน์โหลดฟรี Android &amp; iOS
+        </a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="เปิดเมนูนำทาง"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>แอปสมุดบันทึกสวนทุเรียนมาตรฐาน GAP • ฟรี 100% ทั้ง Android &amp; iOS</span>
+          </div>
+
+          <h1 class="hero-title">
+            จัดการสวนทุเรียนให้เป็นระบบ
+            <span class="text-gold">พร้อมรับมาตรฐาน GAP</span>
+            ในมือถือเครื่องเดียว
+          </h1>
+
+          <p class="hero-desc">
+            <strong>DurianGAP Record</strong> คือแอปสมุดบันทึกประจำฟาร์มทุเรียนดิจิทัลที่ออกแบบมาเพื่อทดแทนการจดลงกระดาษ
+            ช่วยเกษตรกร เจ้าของสวน และผู้ดูแลแปลง บันทึกงานประจำวันตั้งแต่รดน้ำ ใส่ปุ๋ย พ่นยา เฝ้าระวังโรคแมลง
+            ไปจนถึงจัดการคลังสินค้า พยากรณ์อากาศ และส่งออกข้อมูลย้อนหลังได้อย่างแม่นยำ
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.duriangaprecord.lite&hl=th"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-playstore"
+            >
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.35V3.164c0-.535.235-1.015.61-1.35z"/>
+                <path fill="#34A853" d="M17.487 8.307l-2.637 2.637-8.633-9.09 11.27 6.453z"/>
+                <path fill="#FBBC05" d="M18.522 10.962l2.707 1.55c.78.447.78 1.53 0 1.976l-2.707 1.55-2.96-2.538 2.96-2.538z"/>
+                <path fill="#EA4335" d="M14.85 13.056l2.637 2.637-11.27 6.453 8.633-9.09z"/>
+              </svg>
+              <span class="play-text">
+                <small>ดาวน์โหลดฟรี (Android)</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+
+            <a
+              href="https://apps.apple.com/th/app/duriangap-record/id6797386703"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-appstore"
+            >
+              <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+              </svg>
+              <span class="play-text">
+                <small>ดาวน์โหลดฟรี (iPhone / iOS)</small>
+                <strong>App Store</strong>
+              </span>
+            </a>
+
+            <a href="#features" class="btn btn-outline-light">
+              ดูหน้าจอแอป
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-value">ฟรี 100%</span>
+              <span class="trust-label">ทั้ง Android และ iOS</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-value">ออฟไลน์ได้</span>
+              <span class="trust-label">ขนาดเบา 30–35 MB</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-value">ปลอดภัย</span>
+              <span class="trust-label">ไม่เก็บและไม่แชร์ข้อมูลผู้ใช้</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="phone-stage">
+            <div class="phone-glow" aria-hidden="true"></div>
+
+            <div class="floating-pill pill-top">
+              <span class="pill-icon green">✓</span>
+              <div>
+                <strong>เลขทะเบียน GAP</strong>
+                <small>บันทึกครบทุกแปลงและสายพันธุ์</small>
+              </div>
+            </div>
+
+            <div class="hero-phone-card">
+              <img
+                src="https://play-lh.googleusercontent.com/OuySjRxnckQQZwGDnhsFX0DUF6N_JtFM1tD-HvQh5KICQUIObkMJqlZMUZZizG7Zd34zwsNciGH6Rj4wdxkj9nM=w1052-h592-rw"
+                alt="หน้าจอหลักแอป DurianGAP Record แสดงข้อมูลสวนทุเรียนและพยากรณ์อากาศรายชั่วโมง"
+                class="hero-screenshot"
+              />
+            </div>
+
+            <div class="floating-pill pill-bottom">
+              <span class="pill-icon gold">☀</span>
+              <div>
+                <strong>พยากรณ์อากาศรายชั่วโมง</strong>
+                <small>ดูอุณหภูมิและความชื้นก่อนพ่นยา</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 1: จุดประสงค์ในการพัฒนาแอป ================= -->
+    <section class="section section-purpose" id="purpose">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">จุดประสงค์ในการพัฒนาแอป</span>
+          <h2 class="section-title">ทำไมเราจึงสร้าง <span class="text-green">DurianGAP Record</span>?</h2>
+          <p class="section-subtitle">
+            เพราะการทำสวนทุเรียนให้ได้คุณภาพและผ่านมาตรฐาน GAP ต้องอาศัยความละเอียดและการจดบันทึกอย่างต่อเนื่อง
+            เราจึงพัฒนาเครื่องมือดิจิทัลที่เข้าใจงานสวนจริง ช่วยให้เกษตรกรบันทึกง่ายและพร้อมตรวจสอบได้ทุกเมื่อ
+          </p>
+        </div>
+
+        <div class="purpose-layout">
+          <div class="purpose-cards">
+            <article class="purpose-card reveal">
+              <div class="card-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M9 15l2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>1. ทดแทนการจดบันทึกบนกระดาษ ลดข้อมูลสูญหาย</h3>
+                <p>
+                  เปลี่ยนสมุดกระดาษที่เสี่ยงต่อการเปียกฝน ฉีกขาด หรือหลงลืม ให้กลายเป็นสมุดบันทึกฟาร์มบนมือถือที่หยิบมาบันทึกได้ทันทีหน้าแปลง
+                  เก็บประวัติย้อนหลังอย่างเป็นระเบียบและค้นหาได้ตลอดเวลา
+                </p>
+              </div>
+            </article>
+
+            <article class="purpose-card reveal">
+              <div class="card-icon icon-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <h3>2. รวมงานดูแลสวนทุเรียนครบวงจร ลดความซ้ำซ้อน</h3>
+                <p>
+                  รวบรวมทุกกิจกรรมสำคัญตั้งแต่รดน้ำ ใส่ปุ๋ย พ่นสารป้องกันกำจัดศัตรูพืช แต่งกิ่ง เฝ้าระวังโรคแมลง การเก็บเกี่ยว
+                  ไปจนถึงการบริหารคลังปุ๋ยและอุปกรณ์ไว้ในแอปเดียว จัดการข้อมูลได้ทั้งระดับสวน แปลง และต้นทุเรียน
+                </p>
+              </div>
+            </article>
+
+            <article class="purpose-card reveal">
+              <div class="card-icon icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h3>3. สนับสนุนมาตรฐานการปฏิบัติทางการเกษตรที่ดี (GAP)</h3>
+                <p>
+                  ช่วยให้เกษตรกรจัดทำหลักฐานการเพาะปลูกตามแนวทางมาตรฐาน GAP ได้อย่างถูกต้อง สม่ำเสมอ และตรวจสอบย้อนกลับได้
+                  เพิ่มความน่าเชื่อถือของสวนและพร้อมส่งออกข้อมูลเมื่อต้องรับการตรวจประเมิน
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="comparison-box reveal" aria-label="เปรียบเทียบการจดกระดาษเดิมกับ DurianGAP Record">
+            <div class="comparison-header">
+              <span class="comparison-tag">เปรียบเทียบชัดๆ</span>
+              <h3>จดกระดาษแบบเดิม vs. DurianGAP Record</h3>
+            </div>
+
+            <div class="comparison-list">
+              <div class="comparison-row">
+                <div class="comp-old">
+                  <span class="comp-mark bad">✕</span>
+                  <span>สมุดเปียก ขาด หรือลืมวางไว้ในสวน ข้อมูลหาย</span>
+                </div>
+                <div class="comp-new">
+                  <span class="comp-mark good">✓</span>
+                  <span>จดบันทึกในมือถือทันที ข้อมูลเป็นระบบ ไม่สูญหาย</span>
+                </div>
+              </div>
+
+              <div class="comparison-row">
+                <div class="comp-old">
+                  <span class="comp-mark bad">✕</span>
+                  <span>ไล่เปิดหาประวัติการพ่นยาหรือใส่ปุ๋ยทีละหน้า เสียเวลา</span>
+                </div>
+                <div class="comp-new">
+                  <span class="comp-mark good">✓</span>
+                  <span>กรองดูประวัติตามวันที่และประเภทกิจกรรมได้ในไม่กี่วินาที</span>
+                </div>
+              </div>
+
+              <div class="comparison-row">
+                <div class="comp-old">
+                  <span class="comp-mark bad">✕</span>
+                  <span>ไม่รู้ยอดปุ๋ย-ยาคงเหลือในคลัง ซื้อซ้ำหรือของหมดกะทันหัน</span>
+                </div>
+                <div class="comp-new">
+                  <span class="comp-mark good">✓</span>
+                  <span>มีระบบคลังสินค้าและอุปกรณ์ ดูยอดคงเหลือเป็นกระสอบ/กก./ลิตร</span>
+                </div>
+              </div>
+
+              <div class="comparison-row">
+                <div class="comp-old">
+                  <span class="comp-mark bad">✕</span>
+                  <span>รวบรวมเอกสารย้อนหลังตอนตรวจ GAP ยุ่งยากและตกหล่น</span>
+                </div>
+                <div class="comp-new">
+                  <span class="comp-mark good">✓</span>
+                  <span>เก็บข้อมูลครบตามแนวทาง GAP พร้อมปุ่มส่งออก (Export) ทันที</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: กลุ่มผู้ใช้งาน ================= -->
+    <section class="section section-audience" id="audience">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">กลุ่มผู้ใช้งาน</span>
+          <h2 class="section-title">ออกแบบมาเพื่อ<span class="text-green">คนทำสวนทุเรียนตัวจริง</span></h2>
+          <p class="section-subtitle">
+            ไม่ว่าจะเป็นสวนขนาดเล็กที่ดูแลเอง หรือสวนขนาดใหญ่ที่มีหลายแปลงและหลายสายพันธุ์
+            DurianGAP Record ช่วยให้ทุกคนในสวนทำงานง่ายขึ้นและพูดภาษาเดียวกัน
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4z"/>
+                <path d="M6 8h12"/>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              </svg>
+            </div>
+            <span class="audience-pill">กลุ่มหลัก</span>
+            <h3>เกษตรกรชาวสวนทุเรียน</h3>
+            <p>
+              ชาวสวนทุเรียนทุกระดับที่ต้องการจดบันทึกงานประจำวันได้สะดวกรวดเร็วด้วยเมนูภาษาไทยที่อ่านง่าย
+              ไม่ต้องจำเองว่าใส่ปุ๋ยหรือพ่นยาไปเมื่อไหร่และใช้สูตรไหน
+            </p>
+            <ul class="audience-points">
+              <li>บันทึกได้ทันทีหลังทำงานเสร็จหน้าแปลง</li>
+              <li>ดูพยากรณ์อากาศก่อนวางแผนพ่นยา/ให้น้ำ</li>
+            </ul>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+            </div>
+            <span class="audience-pill">บริหารหลายแปลง</span>
+            <h3>เจ้าของสวนทุเรียน</h3>
+            <p>
+              เจ้าของสวนที่ดูแลพื้นที่หลายไร่ หลายแปลง หรือปลูกหลายสายพันธุ์ (เช่น หมอนทอง)
+              ต้องการติดตามภาพรวมสวน ประวัติการทำงานย้อนหลัง และควบคุมสต็อกปุ๋ย-สารเคมีให้คุ้มค่า
+            </p>
+            <ul class="audience-points">
+              <li>สลับดูข้อมูลแยกตามสวนและเลขทะเบียน GAP</li>
+              <li>ตรวจสอบสต็อกสินค้าและอุปกรณ์คงเหลือชัดเจน</li>
+            </ul>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <span class="audience-pill">หน้างานในแปลง</span>
+            <h3>ผู้ดูแลแปลงและหัวหน้าคนงาน</h3>
+            <p>
+              ผู้รับผิดชอบดูแลงานประจำวันในสวน ตั้งแต่การรดน้ำ แต่งกิ่ง พ่นสารเคมี
+              รวมถึงตรวจพบโรคและแมลงศัตรูพืช สามารถบันทึกวัน-เวลาและแนบภาพถ่ายจริงรายงานได้อย่างชัดเจน
+            </p>
+            <ul class="audience-points">
+              <li>ถ่ายภาพโรค/แมลงและระบุระดับความรุนแรงได้</li>
+              <li>บันทึกอัตราส่วนปุ๋ย-ยาและวิธีใช้งานละเอียด</li>
+            </ul>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </div>
+            <span class="audience-pill">ยกระดับมาตรฐาน</span>
+            <h3>สวนที่เตรียมขอ / ต่ออายุ GAP</h3>
+            <p>
+              เกษตรกรที่ต้องการยกระดับสวนสู่มาตรฐานการปฏิบัติทางการเกษตรที่ดี (GAP)
+              เพื่อสร้างความเชื่อมั่นให้ผู้รับซื้อและล้งส่งออก โดยมีหลักฐานบันทึกย้อนหลังที่ครบถ้วนและพร้อมส่งออก
+            </p>
+            <ul class="audience-points">
+              <li>จัดเก็บโปรไฟล์ฟาร์มและเลขทะเบียน GAP ครบถ้วน</li>
+              <li>กดส่งออกประวัติการบันทึกเป็นหลักฐานได้ทันที</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: ฟีเจอร์เด่น + INTERACTIVE SHOWCASE ================= -->
+    <section class="section section-features" id="features">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">ฟีเจอร์เด่นในแอป</span>
+          <h2 class="section-title">สำรวจหน้าจอจริงของ <span class="text-green">DurianGAP Record</span></h2>
+          <p class="section-subtitle">
+            คลิกเลือกแต่ละฟีเจอร์ด้านซ้ายเพื่อดูภาพหน้าจอการใช้งานจริงจาก Google Play Store
+            ครบทุกฟังก์ชันที่ชาวสวนทุเรียนต้องใช้จริงในทุกวัน
+          </p>
+        </div>
+
+        <div class="showcase-wrapper reveal">
+          <!-- Feature Selector Tabs -->
+          <div class="feature-tabs" role="tablist" aria-label="รายการฟีเจอร์เด่นของแอป">
+            <button
+              type="button"
+              class="feature-tab active"
+              role="tab"
+              aria-selected="true"
+              data-index="0"
+            >
+              <span class="tab-num">01</span>
+              <div class="tab-body">
+                <h3>หน้าหลักสรุปสวน &amp; พยากรณ์อากาศรายชั่วโมง</h3>
+                <p>
+                  แสดงชื่อสวน เลขทะเบียน GAP พื้นที่ จำนวนต้น และสายพันธุ์ พร้อมสภาพอากาศปัจจุบัน (อุณหภูมิ-ความชื้น)
+                  การแจ้งเตือนรายสัปดาห์ และกราฟพยากรณ์อากาศรายชั่วโมง
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              data-index="1"
+            >
+              <span class="tab-num">02</span>
+              <div class="tab-body">
+                <h3>ประวัติการบันทึกครบทุกกิจกรรม &amp; ปุ่มส่งออก (Export)</h3>
+                <p>
+                  ค้นหาและกรองประวัติย้อนหลังตามช่วงวันที่และหมวดหมู่กิจกรรม (รดน้ำ, ปุ๋ยเม็ด, ปุ๋ยน้ำ, พ่นยา, เก็บเกี่ยว, แต่งกิ่ง, โรค/แมลง)
+                  แก้ไข ลบ และกดส่งออกข้อมูลได้ทันที
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              data-index="2"
+            >
+              <span class="tab-num">03</span>
+              <div class="tab-body">
+                <h3>บันทึกการเฝ้าระวังโรคและแมลง พร้อมแนบภาพถ่าย</h3>
+                <p>
+                  ลงบันทึกวันที่ เวลา ชนิดโรคหรือแมลงที่พบ ระดับความรุนแรง หมายเหตุเพิ่มเติม
+                  พร้อมถ่ายภาพหรือเลือกรูปจากเครื่องแนบไว้เป็นหลักฐานติดตามอาการ
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              data-index="3"
+            >
+              <span class="tab-num">04</span>
+              <div class="tab-body">
+                <h3>จัดการคลังสินค้าและอุปกรณ์ในสวน</h3>
+                <p>
+                  เช็กสต็อกปุ๋ยเม็ด ปุ๋ยน้ำ สารเคมี และอุปกรณ์ได้ง่ายๆ พร้อมรูปสินค้า ยี่ห้อ วันที่อัปเดตล่าสุด
+                  และแสดงจำนวนคงเหลือชัดเจนทั้งแบบกระสอบ กิโลกรัม หรือลิตร
+                </p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="feature-tab"
+              role="tab"
+              aria-selected="false"
+              data-index="4"
+            >
+              <span class="tab-num">05</span>
+              <div class="tab-body">
+                <h3>ข้อมูลสวน เจ้าของ และข้อมูล GAP ฟาร์ม</h3>
+                <p>
+                  บันทึกชื่อเจ้าของสวน ชื่อสวน เลขทะเบียน GAP เนื้อที่ (ไร่) จำนวนต้นทั้งหมด
+                  เพิ่มสายพันธุ์ที่ปลูกได้สูงสุด 10 สายพันธุ์ พร้อมหน้าข้อมูล GAP ฟาร์มเพิ่มเติม
+                </p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Real Screenshot Display -->
+          <div class="showcase-display">
+            <div class="showcase-card">
+              <div class="showcase-image-wrap">
+                <img
+                  id="showcaseImage"
+                  src="https://play-lh.googleusercontent.com/OuySjRxnckQQZwGDnhsFX0DUF6N_JtFM1tD-HvQh5KICQUIObkMJqlZMUZZizG7Zd34zwsNciGH6Rj4wdxkj9nM=w1052-h592-rw"
+                  alt="หน้าหลักสรุปสวนและพยากรณ์อากาศรายชั่วโมง"
+                  class="showcase-img"
+                />
+                <button
+                  type="button"
+                  id="zoomBtn"
+                  class="zoom-btn"
+                  aria-label="ขยายดูภาพหน้าจอขนาดใหญ่"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    <line x1="11" y1="8" x2="11" y2="14"/>
+                    <line x1="8" y1="11" x2="14" y2="11"/>
+                  </svg>
+                  ขยายภาพ
+                </button>
+              </div>
+
+              <div class="showcase-meta">
+                <div class="showcase-caption">
+                  <span class="showcase-step" id="showcaseStep">หน้าจอที่ 1 / 5</span>
+                  <h4 id="showcaseTitle">หน้าหลักสรุปสวน &amp; พยากรณ์อากาศรายชั่วโมง</h4>
+                  <p id="showcaseDesc">
+                    เห็นภาพรวมสวนทั้งหมดในหน้าเดียว พร้อมอุณหภูมิ ความชื้นปัจจุบัน กราฟพยากรณ์รายชั่วโมง และการแจ้งเตือนงานสวนประจำสัปดาห์
+                  </p>
+                </div>
+                <div class="showcase-controls">
+                  <button type="button" id="prevSlide" class="ctrl-btn" aria-label="หน้าจอก่อนหน้า">←</button>
+                  <button type="button" id="nextSlide" class="ctrl-btn" aria-label="หน้าจอถัดไป">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supported Activities Strip -->
+        <div class="activities-strip reveal">
+          <div class="activities-header">
+            <h3>รองรับการบันทึกกิจกรรมในสวนทุเรียนครบทุกหมวด</h3>
+            <p>สร้าง อ่าน แก้ไข ลบ และค้นหาประวัติย้อนหลังได้อย่างเป็นระเบียบในแอปเดียว</p>
+          </div>
+          <div class="activity-chips" role="list">
+            <span class="chip" role="listitem">💧 รดน้ำ</span>
+            <span class="chip" role="listitem">🌱 ใส่ปุ๋ยเม็ด</span>
+            <span class="chip" role="listitem">🧪 พ่นปุ๋ยน้ำ</span>
+            <span class="chip" role="listitem">🛡️ พ่นสารป้องกันกำจัดศัตรูพืช</span>
+            <span class="chip" role="listitem">✂️ แต่งกิ่ง / ดูแลต้น</span>
+            <span class="chip" role="listitem">🐛 เฝ้าระวังโรคและแมลง</span>
+            <span class="chip" role="listitem">🥭 เก็บเกี่ยวผลผลิต</span>
+            <span class="chip" role="listitem">📦 บริหารคลังสินค้าและอุปกรณ์</span>
+            <span class="chip" role="listitem">🔔 ระบบช่วยเตือน</span>
+            <span class="chip chip-accent" role="listitem">📄 ส่งออกข้อมูล (Export)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: ประโยชน์ที่ผู้ใช้งานจะได้รับ ================= -->
+    <section class="section section-benefits" id="benefits">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">ประโยชน์ที่ผู้ใช้งานจะได้รับ</span>
+          <h2 class="section-title">หลังดาวน์โหลด <span class="text-green">DurianGAP Record</span> สวนของคุณจะเปลี่ยนไปอย่างไร?</h2>
+          <p class="section-subtitle">
+            ไม่ใช่แค่แอปจดบันทึก แต่เป็นผู้ช่วยดิจิทัลที่ช่วยประหยัดเวลา ลดความผิดพลาด
+            และยกระดับมาตรฐานสวนทุเรียนให้พร้อมแข่งขันในตลาด
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">01</span>
+              <span class="benefit-badge">สะดวกทุกที่</span>
+            </div>
+            <h3>เลิกกังวลเรื่องสมุดหาย ประวัติอยู่ครบในมือ</h3>
+            <p>
+              หยิบมือถือมาบันทึกได้ทันทีหลังรดน้ำ ใส่ปุ๋ย หรือพ่นยา ไม่ต้องจดลงกระดาษแล้วกลับมาคัดลอกใหม่
+              เปิดเช็กประวัติย้อนหลังของแต่ละสวน แปลง หรือต้นทุเรียนได้ทุกที่ทุกเวลา
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">02</span>
+              <span class="benefit-badge">ลดต้นทุน</span>
+            </div>
+            <h3>คุมสต็อกปุ๋ย-ยาแม่นยำ ลดการซื้อซ้ำซ้อน</h3>
+            <p>
+              เห็นปริมาณปุ๋ยและสารเคมีคงเหลือจริงในคลัง พร้อมวันที่อัปเดตและหน่วยนับชัดเจน (กระสอบ/กก./ลิตร)
+              ช่วยวางแผนจัดซื้อได้ตรงความต้องการและลดความสิ้นเปลืองในสวน
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">03</span>
+              <span class="benefit-badge">วางแผนแม่นยำ</span>
+            </div>
+            <h3>ดูอากาศรายชั่วโมง ช่วยตัดสินใจก่อนลงมือทำ</h3>
+            <p>
+              ตรวจสอบอุณหภูมิและความชื้นแบบรายชั่วโมงได้ทันทีในหน้าแรก ช่วยเลือกจังหวะเวลาที่เหมาะสม
+              สำหรับการพ่นสารป้องกันศัตรูพืช การให้ปุ๋ย และการให้น้ำอย่างมีประสิทธิภาพ
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">04</span>
+              <span class="benefit-badge">ป้องกันความเสียหาย</span>
+            </div>
+            <h3>เฝ้าระวังโรคและแมลงได้ทันเวลา พร้อมภาพหลักฐาน</h3>
+            <p>
+              บันทึกอาการที่พบพร้อมแนบภาพถ่ายและระดับความรุนแรง ช่วยติดตามการระบาดในแปลงได้ชัดเจน
+              และทบทวนผลการจัดการในรอบที่ผ่านมาเพื่อลดความเสียหายต่อผลผลิต
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">05</span>
+              <span class="benefit-badge">มาตรฐาน GAP</span>
+            </div>
+            <h3>พร้อมรับการตรวจประเมิน GAP อย่างมั่นใจ</h3>
+            <p>
+              มีข้อมูลการปฏิบัติทางการเกษตรที่ดี (GAP) ที่เป็นระบบ ตรวจสอบย้อนกลับได้ และสามารถกดส่งออกข้อมูลได้ทันที
+              ช่วยเพิ่มความน่าเชื่อถือให้สวนและผลผลิตทุเรียนของคุณ
+            </p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-top">
+              <span class="benefit-num">06</span>
+              <span class="benefit-badge">ปลอดภัย &amp; ฟรี</span>
+            </div>
+            <h3>ใช้งานฟรี ขนาดเบา ออฟไลน์ได้ และเป็นส่วนตัว</h3>
+            <p>
+              ดาวน์โหลดฟรี 100% ทั้งบน Google Play (Android ~30 MB) และ App Store (iOS ~34.7 MB)
+              ใช้งานออฟไลน์ในสวนได้จริง โดยแอปไม่มีการรวบรวมข้อมูลผู้ใช้และไม่แชร์ข้อมูลกับบุคคลที่สาม
+            </p>
+          </article>
+        </div>
+
+        <!-- Privacy & App Info Trust Strip -->
+        <div class="specs-banner reveal">
+          <div class="specs-heading">
+            <img
+              src="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=w240-h480-rw"
+              alt="DurianGAP Record"
+              width="60"
+              height="60"
+              class="specs-icon"
+            />
+            <div>
+              <h3>ข้อมูลแอปและความปลอดภัยบน Google Play &amp; App Store</h3>
+              <p>ข้อมูลอ้างอิงจริงจากสโตร์ทางการ: Android <code>com.duriangaprecord.lite</code> และ iOS <code>id6797386703</code></p>
+            </div>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">ความปลอดภัยของข้อมูล</span>
+              <strong>ไม่รวบรวม &amp; ไม่แชร์ข้อมูลผู้ใช้</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">ระบบที่รองรับ</span>
+              <strong>Android 7.0+ &amp; iOS 13.0+</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">ขนาดไฟล์ &amp; การใช้งาน</span>
+              <strong>~30–34.7 MB • ใช้ออฟไลน์ได้</strong>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">นักพัฒนาแอป</span>
+              <strong>Kamon Kamkaew (ประเทศไทย)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5: คำถามที่พบบ่อย ================= -->
+    <section class="section section-faq" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header center reveal">
+          <span class="eyebrow">คำถามที่พบบ่อย</span>
+          <h2 class="section-title">ข้อสงสัยเกี่ยวกับ <span class="text-green">DurianGAP Record</span></h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>แอป DurianGAP Record ดาวน์โหลดฟรีหรือไม่? รองรับมือถือรุ่นไหนบ้าง?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer open">
+              <p>
+                <strong>ดาวน์โหลดและใช้งานฟรี 100% ไม่มีค่ารายเดือน</strong> รองรับครบทั้งสมาร์ทโฟน <strong>Android 7.0 ขึ้นไป</strong> (Google Play ขนาด ~30 MB) และ <strong>iPhone / iOS 13.0 ขึ้นไป</strong> (App Store ขนาด ~34.7 MB) พร้อมรองรับการใช้งานแบบออฟไลน์ขณะอยู่ในสวนทุเรียน
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ข้อมูลสวนและประวัติการบันทึกของฉันจะถูกส่งออกหรือแชร์ให้คนอื่นไหม?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                ตามส่วนความปลอดภัยของข้อมูลบน Google Play นักพัฒนาแอประบุชัดเจนว่าแอปนี้
+                <strong>ไม่รวบรวมข้อมูลผู้ใช้ และไม่มีการแชร์ข้อมูลผู้ใช้กับบริษัทหรือบุคคลที่สาม</strong>
+                เพื่อให้เกษตรกรมั่นใจในความเป็นส่วนตัวของข้อมูลสวน
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>หากมีหลายแปลงหรือปลูกทุเรียนหลายสายพันธุ์ สามารถบันทึกแยกได้ไหม?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                ได้ค่ะ ในหน้าข้อมูลสวนและเจ้าของสามารถระบุชื่อสวน เลขทะเบียน GAP พื้นที่ (ไร่) จำนวนต้นทั้งหมด
+                และเพิ่มสายพันธุ์ที่ปลูกได้สูงสุดถึง 10 สายพันธุ์ (เช่น หมอนทอง ชะนี ก้านยาว)
+                รวมถึงสลับดูประวัติแยกตามสวนและกรองตามช่วงเวลาได้อย่างสะดวก
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>แอปช่วยเตรียมตัวสำหรับการตรวจมาตรฐาน GAP อย่างไร?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                หัวใจของการขอรับรองและต่ออายุมาตรฐาน GAP คือการมีบันทึกประจำฟาร์มที่ตรวจสอบย้อนหลังได้
+                แอปช่วยให้คุณบันทึกกิจกรรมการให้น้ำ ใส่ปุ๋ย พ่นสารป้องกันกำจัดศัตรูพืช การเฝ้าระวังโรคแมลง และการเก็บเกี่ยวอย่างต่อเนื่อง
+                พร้อมมีปุ่ม <strong>ส่งออก (Export)</strong> เพื่อนำประวัติไปใช้ประกอบการตรวจสอบได้ง่ายขึ้น
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>หากพบปัญหาการใช้งานหรือต้องการเสนอแนะฟีเจอร์ใหม่ ติดต่อได้ที่ไหน?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                สามารถติดต่อผู้พัฒนาแอป <strong>Mr. Kamon Kamkaew</strong> ได้โดยตรงผ่านทางอีเมล
+                <a href="mailto:krit25@gmail.com">krit25@gmail.com</a> หรือส่งข้อความทางเพจ Facebook ของ DurianGAP Record ได้เลยค่ะ
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="section section-cta" id="download">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-content">
+            <img
+              src="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=w480-h960-rw"
+              alt="ไอคอน DurianGAP Record"
+              class="cta-app-icon"
+              width="84"
+              height="84"
+            />
+            <h2>พร้อมยกระดับการดูแลสวนทุเรียนของคุณแล้วหรือยัง?</h2>
+            <p>
+              เริ่มต้นบันทึกข้อมูลสวนทุเรียนอย่างเป็นระบบตามมาตรฐาน GAP ได้ตั้งแต่วันนี้
+              ดาวน์โหลด <strong>DurianGAP Record</strong> ฟรี 100% ทั้ง Android และ iOS
+            </p>
+            <div class="cta-buttons">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.duriangaprecord.lite&hl=th"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-playstore btn-lg"
+              >
+                <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.35V3.164c0-.535.235-1.015.61-1.35z"/>
+                  <path fill="#34A853" d="M17.487 8.307l-2.637 2.637-8.633-9.09 11.27 6.453z"/>
+                  <path fill="#FBBC05" d="M18.522 10.962l2.707 1.55c.78.447.78 1.53 0 1.976l-2.707 1.55-2.96-2.538 2.96-2.538z"/>
+                  <path fill="#EA4335" d="M14.85 13.056l2.637 2.637-11.27 6.453 8.633-9.09z"/>
+                </svg>
+                <span class="play-text">
+                  <small>ดาวน์โหลดฟรี (Android)</small>
+                  <strong>Google Play Store</strong>
+                </span>
+              </a>
+
+              <a
+                href="https://apps.apple.com/th/app/duriangap-record/id6797386703"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-appstore btn-lg"
+              >
+                <svg class="apple-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                </svg>
+                <span class="play-text">
+                  <small>ดาวน์โหลดฟรี (iPhone / iOS)</small>
+                  <strong>Apple App Store</strong>
+                </span>
+              </a>
+            </div>
+            <p class="cta-note">รองรับ Android 7.0+ (~30 MB) และ iOS 13.0+ (~34.7 MB) • ใช้ออฟไลน์ได้ • ไม่เก็บข้อมูลผู้ใช้</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img
+            src="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=w240-h480-rw"
+            alt="DurianGAP Record"
+            width="40"
+            height="40"
+          />
+          <div>
+            <strong>DurianGAP Record</strong>
+            <span>สมุดบันทึกประจำฟาร์มทุเรียน GAP</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          แอปพลิเคชันสำหรับเกษตรกรชาวสวนทุเรียน เจ้าของสวน และผู้ดูแลแปลง เพื่อบันทึกกิจกรรมในสวนอย่างเป็นระบบตามแนวทางมาตรฐาน GAP
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>ลิงก์สำคัญ</h4>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=com.duriangaprecord.lite&hl=th" target="_blank" rel="noopener noreferrer">ดาวน์โหลดบน Google Play (Android)</a></li>
+          <li><a href="https://apps.apple.com/th/app/duriangap-record/id6797386703" target="_blank" rel="noopener noreferrer">ดาวน์โหลดบน App Store (iOS)</a></li>
+          <li><a href="https://www.facebook.com/DurianGAPRecord/" target="_blank" rel="noopener noreferrer">เพจ Facebook: DurianGAP Record</a></li>
+          <li><a href="https://married-apricot-eu2w1uyj.edgeone.dev/" target="_blank" rel="noopener noreferrer">นโยบายความเป็นส่วนตัว</a></li>
+          <li><a href="mailto:krit25@gmail.com">ติดต่อผู้พัฒนา (krit25@gmail.com)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>หัวข้อในหน้านี้</h4>
+        <ul>
+          <li><a href="#purpose">จุดประสงค์ในการพัฒนาแอป</a></li>
+          <li><a href="#audience">กลุ่มผู้ใช้งานเป้าหมาย</a></li>
+          <li><a href="#features">ฟีเจอร์เด่นและภาพหน้าจอ</a></li>
+          <li><a href="#benefits">ประโยชน์ที่ผู้ใช้งานจะได้รับ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 DurianGAP Record — พัฒนาโดย Mr. Kamon Kamkaew (Thailand)</p>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE STICKY CTA BAR ================= -->
+  <div class="mobile-sticky-bar" aria-label="แถบดาวน์โหลดด่วน">
+    <div class="mobile-sticky-info">
+      <img
+        src="https://play-lh.googleusercontent.com/-VSJ6tB5P9PPYDSb-bAi6N8GT--mHPhi6uzCJ4Ts8KLTDe0tZntAiPCEdrqPhjBIBTrXMU1rvKgCU9CDWZRkVos=s128-rw"
+        alt=""
+        width="38"
+        height="38"
+      />
+      <div>
+        <strong>DurianGAP Record</strong>
+        <small id="stickySubtext">ฟรี 100% • Android &amp; iOS</small>
+      </div>
+    </div>
+    <div class="mobile-sticky-actions">
+      <a
+        id="stickyPrimaryBtn"
+        href="https://play.google.com/store/apps/details?id=com.duriangaprecord.lite&hl=th"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm"
+      >
+        โหลดฟรี
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= SCREENSHOT LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="ภาพหน้าจอขยายใหญ่">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ปิดหน้าต่างขยายภาพ">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
